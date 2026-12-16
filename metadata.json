@@ -1,0 +1,6 @@
+{
+  "name": "Sistemobile Data Cloud",
+  "description": "Plataforma de nube de datos relacional para gestionar colecciones, registros estructurados, importaciones JSON/CSV y fuentes vinculadas a Sistemobile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

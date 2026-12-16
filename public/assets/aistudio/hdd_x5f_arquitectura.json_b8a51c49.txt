@@ -1,0 +1,63 @@
+{
+  "componente": "HDD 2.5\" SATA - Vista PCB",
+  "id_imagen": "photo3626291383510289063.jpeg",
+  "arquitectura_fisica": {
+    "carcasa": "Aluminio sellado, 2.5 pulgadas, 7mm/9.5mm z-height",
+    "pcb": {
+      "color": "Verde/Teal",
+      "ubicacion": "Exterior inferior",
+      "funcion": "Controlador, interfaz SATA, gestion de motor y cabezales",
+      "componentes_visibles": [
+        "Conector SATA datos+energia",
+        "Motor spindle central",
+        "Tornillos de montaje",
+        "Pad de contacto"
+      ]
+    },
+    "motor_spindle": {
+      "tipo": "Brushless DC",
+      "ubicacion": "Centro del disco - visible en foto como circulo metalico",
+      "rpm_tipico": "5400 o 7200 RPM",
+      "funcion": "Gira los platos magneticos"
+    },
+    "internos_no_visibles": [
+      "Platos magneticos",
+      "Cabezales de lectura/escritura",
+      "Actuador VCM",
+      "Pre-amplificador"
+    ]
+  },
+  "arquitectura_logica": {
+    "interfaz": "SATA III 6Gb/s (compatible SATA II/I) - conector en parte superior de la foto",
+    "firmware": [
+      "Servo control",
+      "Gestion de defectos",
+      "S.M.A.R.T.",
+      "Cache y NCQ"
+    ],
+    "controlador": "SoC HDD Controller + DRAM cache (256MB-512MB tipico)",
+    "sectores": "512e o 4Kn, LBA 48-bit"
+  },
+  "puntos_clave_foto": [
+    {
+      "nombre": "Conector SATA",
+      "posicion": "Borde superior",
+      "descripcion": "15 pines energia + 7 pines datos"
+    },
+    {
+      "nombre": "PCB Main",
+      "posicion": "Toda la cara verde",
+      "descripcion": "Contiene MCU, motor driver, flash ROM"
+    },
+    {
+      "nombre": "Hub del Spindle",
+      "posicion": "Centro-derecha, circulo plateado",
+      "descripcion": "Eje del motor, visible flex naranja"
+    },
+    {
+      "nombre": "Bracket Negro",
+      "posicion": "Esquina inferior derecha",
+      "descripcion": "Protector y punto de tierra / etiqueta QR"
+    }
+  ]
+}

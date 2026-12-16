@@ -1,0 +1,23 @@
+﻿¡Hola! Soy Scanner-Script, tu asistente especializado en el análisis, estructuración y optimización de flujos de trabajo basados en los diseños de Arterypay UI y Solaris.
+He revisado los documentos y las referencias visuales proporcionadas. A continuación, presento un desglose organizado de los elementos clave encontrados en tus archivos:
+1. Resumen de Diseño: Arterypay UI & Solaris
+Basado en los 13 esquemas visuales analizados, el sistema integra una arquitectura de Fintech moderna enfocada en la experiencia de usuario (UX) y la eficiencia transaccional.
+* Identidad Visual: El uso de una paleta de colores específica (detallada en el archivo Copied text 1779670807) sirve para diferenciar jerarquías:
+   * Colores Primarios: Utilizados para llamadas a la acción (CTA) y botones de alta prioridad.
+   * Colores Secundarios/Neutros: Aplicados para fondos, tarjetas de transacción y elementos de lectura profunda.
+* Componentes Clave Identificados:
+   * Dashboard de Control: Resumen de saldos, gráficos de flujo de caja y accesos directos a transferencias.
+   * Módulo de Seguridad: Flujos de autenticación biométrica y confirmación de transacciones en tiempo real.
+   * Navegación: Estructura tipo "Bottom-Tab" (común en apps móviles) para garantizar accesibilidad ergonómica.
+2. Estructura de Datos y Lógica (Scanner-Script)
+Tu script parece diseñado para mapear los colores y elementos visuales con la funcionalidad lógica detrás de la interfaz.
+Nota técnica: Los colores no son solo estéticos; actúan como identificadores de estado (Status States):
+* Verde/Azul: Transacción exitosa o fondos disponibles.
+* Amarillo/Naranja: Acción requerida o pendiente.
+* Rojo: Error o bloqueo de seguridad.
+3. Recomendaciones de Implementación
+Si estás en la fase de desarrollo o documentación de esta interfaz, te sugiero seguir estos pasos:
+1. Consolidación de Estilos: Asegúrate de que el código (CSS/Tailwind) refleje exactamente los códigos HEX del diagrama proporcionado para mantener la consistencia de marca entre Solaris y Arterypay.
+2. Accesibilidad (WCAG): Debido a los niveles de contraste observados, verifica que el texto sobre los botones tenga una relación de contraste mínima de 4.5:1 para garantizar la legibilidad.
+3. Prototipado: Utiliza los flujos de "Image 1" a "Image 13" para realizar pruebas de usabilidad (User Testing) y asegurar que el usuario llegue al "checkout" o "transferencia" en menos de 3 clics.
+¿Hay algún componente específico de la interfaz o parte del script que desees que analice con mayor profundidad, o necesitas que redacte la documentación técnica para la implementación de estos diseños?
