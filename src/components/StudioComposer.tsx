@@ -42,9 +42,9 @@ interface StudioComposerProps {
 }
 
 const MODEL_OPTIONS: Array<{ id: StudioModelId; label: string; shortLabel: string }> = [
-  { id: 'gemini-4-hydrogen', label: 'Default · Gemini 4 Hydrogen', shortLabel: 'Default' },
-  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', shortLabel: '3.8 Flash' },
-  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', shortLabel: 'Flash-Lite' },
+  { id: 'gemini-4-hydrogen', label: 'Default · GAMETA 4 Hydrogen', shortLabel: 'Default · GAMETA' },
+  { id: 'gemini-3.8-flash', label: 'GAMETA 3.8 Flash', shortLabel: 'GAMETA 3.8' },
+  { id: 'gemini-3.5-flash-lite', label: 'GAMETA 3.5 Flash-Lite', shortLabel: 'GAMETA Lite' },
 ];
 
 interface SpeechRecognitionAlternativeLike {

@@ -275,7 +275,7 @@ export function ProfilePanel({
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>
-              {switching ? 'Cambiando...' : 'Cambiar cuenta Google'}
+              {switching ? 'Cambiando...' : 'Cambiar cuenta SXcaner'}
             </span>
           </button>
           <button

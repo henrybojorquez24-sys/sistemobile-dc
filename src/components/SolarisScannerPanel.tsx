@@ -29,6 +29,13 @@ interface SolarisAnalysisResult {
 
 const PHI = 1.61803398875;
 
+function formatVisibleModelName(modelId: string): string {
+  if (modelId === 'gemini-4-hydrogen') return 'GAMETA 4 Hydrogen';
+  if (modelId === 'gemini-3.8-flash') return 'GAMETA 3.8 Flash';
+  if (modelId === 'gemini-3.5-flash-lite') return 'GAMETA 3.5 Flash-Lite';
+  return modelId.replace(/gemini/gi, 'GAMETA');
+}
+
 export function SolarisScannerPanel({
   onWorkspaceChanged,
   onNavigateToVault,
@@ -50,7 +57,7 @@ export function SolarisScannerPanel({
 
   const [traceLogs, setTraceLogs] = useState<string[]>([
     '[SYSTEM]: Espiral de Fibonacci y retícula Phi 1.618 inicializadas.',
-    '[READY]: Activa la cámara o carga una fotografía para ejecutar análisis real con Gemini Vision.',
+    '[READY]: Activa la cámara o carga una fotografía para ejecutar análisis real con Visión GAMETA.',
   ]);
 
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -240,7 +247,7 @@ export function SolarisScannerPanel({
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(
-          data.error || 'El análisis de Gemini Vision no pudo completarse.',
+          data.error || 'El análisis de Visión GAMETA no pudo completarse.',
         );
       }
 
@@ -310,11 +317,11 @@ export function SolarisScannerPanel({
       <div className="bg-[#161b22] border border-[#30363d] rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-xl font-bold text-white">
-            SOLARIS 1.618 PRO — Escáner Óptico Gemini
+            SOLARIS 1.618 PRO — Escáner Óptico GAMETA
           </h1>
           <p className="text-sm text-[#8b949e] mt-1">
-            Integrado desde{' '}
-            <span className="font-mono text-xs text-[#f0f6fc]">Gemini_Scanner_1.618_Pro.html</span>:
+            Módulo óptico integrado en{' '}
+            <span className="font-mono text-xs text-[#f0f6fc]">Sistemobile DC</span>:
             visor óptico con retícula áurea (PHI 1.6180339), inspección multimodal real en servidor y persistencia directa en Cloud SQL y Bóveda.
           </p>
         </div>
@@ -412,7 +419,7 @@ export function SolarisScannerPanel({
                   Modelo Activo
                 </p>
                 <p className="text-xs font-mono font-semibold text-[#f0f6fc]">
-                  {activeModel}
+                  {formatVisibleModelName(activeModel)}
                 </p>
               </div>
             </div>

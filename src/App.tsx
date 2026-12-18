@@ -270,7 +270,7 @@ export default function App() {
       setAuthError(
         err instanceof Error
           ? err.message
-          : 'No se pudo completar el inicio de sesión con Google.',
+          : 'No se pudo completar el inicio de sesión.',
       );
     } finally {
       setIsSigningIn(false);

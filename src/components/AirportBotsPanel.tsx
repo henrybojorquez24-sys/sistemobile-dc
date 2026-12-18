@@ -424,7 +424,7 @@ export function AirportBotsPanel() {
             </span>
           </div>
           <div className="flex items-center justify-between text-xs">
-            <span className="text-[#8b949e]">Catálogo bots (Demo):</span>
+            <span className="text-[#8b949e]">Catálogo bots (DEMO):</span>
             <span className="font-mono font-bold text-[#d29922]">
               {BOT_CATALOG.length}
             </span>
@@ -453,6 +453,9 @@ export function AirportBotsPanel() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {ECOSYSTEM_PROJECTS.map((item) => {
             const validHref = safeExternalUrl(item.url);
+            const secondaryHref = item.secondaryUrl
+              ? safeExternalUrl(item.secondaryUrl)
+              : null;
             const repoHref = item.repo
               ? safeExternalUrl(`https://github.com/${item.repo}`)
               : null;
@@ -509,7 +512,7 @@ export function AirportBotsPanel() {
                       {isMenuOpen && (
                         <div
                           role="menu"
-                          className="absolute right-0 top-8 w-48 rounded-lg bg-[#0d1117] border border-[#30363d] shadow-2xl p-1.5 z-30 space-y-1"
+                          className="absolute right-0 top-8 w-52 rounded-lg bg-[#0d1117] border border-[#30363d] shadow-2xl p-1.5 z-30 space-y-1"
                         >
                           {validHref && (
                             <a
@@ -521,6 +524,20 @@ export function AirportBotsPanel() {
                               className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 text-xs text-[#f0f6fc] rounded hover:bg-[#21262d]"
                             >
                               <span>Abrir</span>
+                              <ExternalLink className="w-3 h-3 text-[#58a6ff]" />
+                            </a>
+                          )}
+
+                          {secondaryHref && (
+                            <a
+                              href={secondaryHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              role="menuitem"
+                              onClick={() => setOpenMenuCardId(null)}
+                              className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 text-xs text-[#a5d6ff] rounded hover:bg-[#21262d]"
+                            >
+                              <span>{item.secondaryLabel || 'Abrir editor'}</span>
                               <ExternalLink className="w-3 h-3 text-[#58a6ff]" />
                             </a>
                           )}
@@ -572,6 +589,28 @@ export function AirportBotsPanel() {
                     </p>
                   </div>
 
+                  {item.containedModules && item.containedModules.length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-0.5">
+                      {item.containedModules.map((mod) => {
+                        const isPendingDemo = mod
+                          .toLowerCase()
+                          .includes('pendiente');
+                        return (
+                          <span
+                            key={mod}
+                            className={`text-[10px] px-1.5 py-0.5 rounded border ${
+                              isPendingDemo
+                                ? 'text-[#d29922] bg-[#d29922]/15 border-[#d29922]/40 font-semibold'
+                                : 'text-[#c9d1d9] bg-[#0d1117] border-[#30363d]'
+                            }`}
+                          >
+                            {isPendingDemo ? `${mod} · DEMO` : mod}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+
                   {item.specialBadge && (
                     <div>
                       <span className="inline-block text-[10px] font-semibold text-[#d29922] px-2 py-0.5 rounded bg-[#d29922]/15 border border-[#d29922]/40">
@@ -590,7 +629,23 @@ export function AirportBotsPanel() {
                       rel="noopener noreferrer"
                       className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#0d1117] border border-[#30363d] hover:border-[#58a6ff] text-[11px] font-mono text-[#58a6ff] group"
                     >
-                      <span className="truncate">{item.url}</span>
+                      <span className="truncate">
+                        {item.primaryLabel || item.url}
+                      </span>
+                      <ExternalLink className="w-3 h-3 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                    </a>
+                  )}
+
+                  {secondaryHref && (
+                    <a
+                      href={secondaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#010409] border border-[#30363d] hover:border-[#58a6ff] text-[11px] font-medium text-[#a5d6ff] group"
+                    >
+                      <span className="truncate">
+                        {item.secondaryLabel || 'Abrir en el editor'}
+                      </span>
                       <ExternalLink className="w-3 h-3 shrink-0 group-hover:translate-x-0.5 transition-transform" />
                     </a>
                   )}
@@ -649,7 +704,7 @@ export function AirportBotsPanel() {
             </p>
           </div>
           <span className="text-[11px] font-semibold text-[#d29922] px-2.5 py-1 rounded bg-[#d29922]/15 border border-[#d29922]/40 self-start sm:self-auto">
-            Demo / por conectar
+            DEMO / por conectar
           </span>
         </div>
 
@@ -763,7 +818,7 @@ export function AirportBotsPanel() {
                   </h2>
                 </div>
                 <span className="text-[10px] font-mono text-[#d29922] px-2 py-0.5 rounded bg-[#d29922]/15 border border-[#d29922]/40">
-                  Demo
+                  DEMO
                 </span>
               </div>
 
@@ -923,6 +978,22 @@ export function AirportBotsPanel() {
                     {settingsProject.url}
                   </p>
                 </div>
+                {settingsProject.secondaryUrl && (
+                  <div className="pt-1">
+                    <span className="text-[#8b949e] block mb-1">
+                      {settingsProject.secondaryLabel || 'Enlace secundario'}
+                    </span>
+                    <a
+                      href={safeExternalUrl(settingsProject.secondaryUrl) || '#'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-[#a5d6ff] hover:underline break-all inline-flex items-center gap-1"
+                    >
+                      <span>{settingsProject.secondaryLabel || settingsProject.secondaryUrl}</span>
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                    </a>
+                  </div>
+                )}
                 {settingsProject.repo && (
                   <div className="pt-1">
                     <span className="text-[#8b949e] block mb-1">

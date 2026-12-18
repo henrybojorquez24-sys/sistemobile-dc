@@ -4,12 +4,17 @@ export interface EcosystemProject {
   name: string;
   subtitle?: string;
   url: string;
+  primaryLabel?: string;
+  secondaryUrl?: string;
+  secondaryLabel?: string;
   internalAssetPath?: string;
   repo?: string;
   category: 'Gestión';
   statusLabel: 'Publicado / Real';
   specialBadge?: 'Interna integrada · no borrar';
   description: string;
+  containedModules?: string[];
+  isCloudGate?: boolean;
 }
 
 export const SYSTEM_PRIMARY_REPO = {
@@ -102,5 +107,82 @@ export const ECOSYSTEM_PROJECTS: EcosystemProject[] = [
     specialBadge: 'Interna integrada · no borrar',
     description:
       'Asset interno público integrado dentro de esta misma aplicación Sistemobile DC (no es una app separada con slug propio).',
+  },
+  {
+    id: 'scl-laboratorio-ai',
+    emoji: '🧪',
+    name: 'SCL Laboratorio AI',
+    subtitle: 'Laboratorio de inteligencia artificial científica y agentes en la nube',
+    url: 'https://scl-laboratorio-ai-882973753409.us-west1.run.app',
+    primaryLabel: 'Abrir SCL Laboratorio AI',
+    secondaryUrl:
+      'https://aistudio.google.com/u/2/apps/54422994-b7f5-48ea-a87d-2c528435cf90?showPreview=true&showAssistant=true',
+    secondaryLabel: 'Abrir SCL en el editor',
+    category: 'Gestión',
+    statusLabel: 'Publicado / Real',
+    description:
+      'Laboratorio de inteligencia artificial científica y agentes integrado dentro de la nube de Sistemobile DC.',
+    isCloudGate: true,
+  },
+  {
+    id: 'sxcaner-company',
+    emoji: '🛰️',
+    name: 'Sxcaner.company',
+    subtitle: 'Seguimiento en la nube · Publicado',
+    url: 'https://sxcaner-company.ai.studio',
+    primaryLabel: 'Abrir Sxcaner.company',
+    category: 'Gestión',
+    statusLabel: 'Publicado / Real',
+    description:
+      'Seguimiento del ecosistema publicado en la nube con módulos integrados de Sistemobile DC y SXcaner.',
+    containedModules: [
+      'Sistemobile',
+      'MSN correo digital SXcaner',
+      'WWsmobile',
+      'Mobile Store pendiente',
+      'Aeropuerto de bots',
+      'GAMETA',
+      'sxim AI',
+    ],
+    isCloudGate: true,
+  },
+  {
+    id: 'gameta',
+    emoji: '☁️',
+    name: 'GAMETA',
+    subtitle: 'Nube de datos conectada · Publicado',
+    url: 'https://gameta.ai.studio',
+    primaryLabel: 'Abrir GAMETA',
+    category: 'Gestión',
+    statusLabel: 'Publicado / Real',
+    description:
+      'Nube de datos conectada del ecosistema, con identidad, agentes, memoria y sincronización.',
+    isCloudGate: true,
+  },
+  {
+    id: 'githublack-sx',
+    emoji: '🗂️',
+    name: 'GitHublack-sx',
+    subtitle: 'Bóveda visual de GitHub · Publicado',
+    url: 'https://githublack-sx-269350978225.us-east1.run.app',
+    primaryLabel: 'Abrir GitHublack-sx',
+    category: 'Gestión',
+    statusLabel: 'Publicado / Real',
+    description:
+      'Bóveda visual de GitHub para conectar repositorios, explorar archivos y operar el ecosistema.',
+    isCloudGate: true,
+  },
+  {
+    id: 'gameta-browser', emoji: '🌐', name: 'GAMETA Browser', subtitle: 'Navegador GAMETA del ecosistema · Publicado', url: 'https://gameta-browser.ai.studio', primaryLabel: 'Abrir GAMETA Browser', category: 'Gestión', statusLabel: 'Publicado / Real', description: 'GAMETA Browser del ecosistema.', isCloudGate: true }, { id: 'studio-minomus',
+    emoji: '✨',
+    name: 'Studio Minomus',
+    subtitle: 'Estudio creativo GAMETA Minomus · Publicado',
+    url: 'https://studio-minomus.ai.studio',
+    primaryLabel: 'Abrir Studio Minomus',
+    category: 'Gestión',
+    statusLabel: 'Publicado / Real',
+    description:
+      'Estudio creativo GAMETA Minomus para crear, explorar y publicar con agentes.',
+    isCloudGate: true,
   },
 ];

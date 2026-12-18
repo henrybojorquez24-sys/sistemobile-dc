@@ -43,8 +43,16 @@ interface SystemStudioPanelProps {
 const QUICK_REBUILD_PROMPTS = [
   'Reconstruir un módulo completo de inventario técnico con alertas y esquema en Cloud SQL',
   'Diseñar una colección de auditoría y telemetría en tiempo real con código React + Express',
-  'Analizar los archivos adjuntos o de Google Drive y generar su estructura en PostgreSQL',
+  'Analizar los archivos adjuntos o de nube y generar su estructura en PostgreSQL',
 ];
+
+function formatVisibleModelName(modelId?: string): string {
+  const id = modelId || 'gemini-4-hydrogen';
+  if (id === 'gemini-4-hydrogen') return 'GAMETA 4 Hydrogen';
+  if (id === 'gemini-3.8-flash') return 'GAMETA 3.8 Flash';
+  if (id === 'gemini-3.5-flash-lite') return 'GAMETA 3.5 Flash-Lite';
+  return id.replace(/gemini/gi, 'GAMETA');
+}
 
 export function SystemStudioPanel({
   messages,
@@ -227,7 +235,7 @@ export function SystemStudioPanel({
                     <span className="font-semibold text-[#58a6ff]">
                       Solicitud de Reconstrucción
                     </span>
-                    <span className="font-mono">{msg.model || 'gemini-4-hydrogen'}</span>
+                    <span className="font-mono">{formatVisibleModelName(msg.model)}</span>
                   </div>
                   <p className="text-sm text-white whitespace-pre-wrap leading-relaxed">
                     {msg.text}
@@ -260,7 +268,7 @@ export function SystemStudioPanel({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#30363d] pb-3.5">
                   <div>
                     <p className="text-[11px] font-mono text-[#58a6ff]">
-                      {msg.model || 'gemini-4-hydrogen'} · Estudio del Sistema
+                      {formatVisibleModelName(msg.model)} · Estudio del Sistema
                     </p>
                     <h3 className="font-display text-lg font-bold text-white mt-0.5">
                       {bp?.blueprintTitle || 'Plano de Reconstrucción'}

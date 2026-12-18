@@ -1,10 +1,33 @@
-import { ArrowRight, Database, FileSpreadsheet, Layers, ShieldCheck, UserCircle2 } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Cloud,
+  Database,
+  ExternalLink,
+  FileSpreadsheet,
+  FlaskConical,
+  FolderGit2,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  UserCircle2,
+} from 'lucide-react';
 
 interface LandingViewProps {
   onSignIn: () => void;
   isSigningIn: boolean;
   authError: string | null;
 }
+
+const SXCANER_COMPANY_MODULES: Array<{ name: string; isDemo?: boolean }> = [
+  { name: 'Sistemobile' },
+  { name: 'MSN correo digital SXcaner' },
+  { name: 'WWsmobile' },
+  { name: 'Mobile Store pendiente', isDemo: true },
+  { name: 'Aeropuerto de bots' },
+  { name: 'GAMETA' },
+  { name: 'sxim AI' },
+];
 
 export function LandingView({
   onSignIn,
@@ -24,6 +47,12 @@ export function LandingView({
           </a>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#8b949e]">
+            <a
+              href="#puertas-nube"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              Puertas en la Nube
+            </a>
             <a
               href="#arquitectura"
               className="hover:text-white transition-colors whitespace-nowrap shrink-0"
@@ -70,7 +99,7 @@ export function LandingView({
 
       <main id="top" className="flex-1">
         {/* Hero */}
-        <section className="max-w-7xl mx-auto px-6 pt-16 pb-14 lg:pt-24 lg:pb-20">
+        <section className="max-w-7xl mx-auto px-6 pt-14 pb-12 lg:pt-20 lg:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-center">
               <div className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none mb-4">
@@ -114,22 +143,22 @@ export function LandingView({
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
-                  href="#arquitectura"
+                  href="#puertas-nube"
                   className="px-5 py-3 text-sm font-medium text-[#f0f6fc] bg-[#21262d] border border-[#30363d] rounded-lg hover:bg-[#30363d] transition-colors whitespace-nowrap"
                 >
-                  Explorar capacidades
+                  Ver puertas en la nube
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-5 flex flex-col justify-between bg-[#161b22] border border-[#30363d] rounded-xl p-6">
               <div>
-                <div className="flex items-center justify-between pb-4 border-b border-[#30363d]">
+                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#30363d]">
                   <span className="text-sm font-semibold text-white">
                     Estructura de la Nube de Datos
                   </span>
-                  <span className="text-xs font-mono text-[#8b949e]">
-                    PostgreSQL · Drizzle
+                  <span className="text-[10px] font-semibold text-[#d29922] px-2 py-0.5 rounded bg-[#d29922]/15 border border-[#d29922]/40 shrink-0">
+                    Vista previa · DEMO
                   </span>
                 </div>
                 <div className="mt-5 space-y-4">
@@ -159,10 +188,10 @@ export function LandingView({
                     <Layers className="w-4 h-4 text-[#58a6ff] mt-1 shrink-0" />
                     <div>
                       <p className="text-sm font-medium text-[#f0f6fc]">
-                        Módulos Solaris 1.618 & AI Studio
+                        Módulos Solaris 1.618 & Estudio Sistemobile DC
                       </p>
                       <p className="text-xs text-[#8b949e] mt-0.5 leading-relaxed">
-                        Visión Gemini, Photo Studio Canvas y publicación directa en GitHub con respaldo en bóveda.
+                        Visión GAMETA, Photo Studio Canvas y publicación directa en GitHub con respaldo en bóveda.
                       </p>
                     </div>
                   </div>
@@ -175,6 +204,257 @@ export function LandingView({
                   https://sistemobile.ai.studio/
                 </span>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Two Cloud Gates Section (Public Live View) */}
+        <section
+          id="puertas-nube"
+          className="border-t border-[#30363d] bg-[#0b1017] py-14"
+        >
+          <div className="max-w-7xl mx-auto px-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-mono text-[#58a6ff] uppercase tracking-wider">
+                  Accesos directos en Sistemobile DC
+                </p>
+                <h2 className="font-display text-2xl font-bold text-white mt-1">
+                  Puertas claras dentro de la nube
+                </h2>
+              </div>
+              <p className="text-xs text-[#8b949e] max-w-md">
+                Enlaces externos publicados verificados y seguimiento informativo del ecosistema; cualquier módulo pendiente o estado interno no en vivo se indica como DEMO.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+              {/* Puerta 1: SCL Laboratorio AI */}
+              <article className="bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/70 rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#58a6ff] px-2.5 py-1 rounded bg-[#1f6feb]/15 border border-[#58a6ff]/40">
+                      <FlaskConical className="w-3.5 h-3.5" />
+                      <span>Nube de Sistemobile DC</span>
+                    </span>
+                    <span className="text-[11px] font-semibold text-[#3fb950] px-2.5 py-0.5 rounded bg-[#238636]/20 border border-[#2ea043]/40">
+                      Publicado / Real
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-xl font-bold text-white">
+                    SCL Laboratorio AI
+                  </h3>
+
+                  <p className="text-sm text-[#8b949e] leading-relaxed">
+                    Laboratorio de inteligencia artificial científica y agentes integrado en la nube de Sistemobile DC.
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#30363d] flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://scl-laboratorio-ai-882973753409.us-west1.run.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#238636] border border-[#2ea043] rounded-lg hover:bg-[#2ea043] transition-colors"
+                  >
+                    <span>Abrir SCL Laboratorio AI</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+
+                  <a
+                    href="https://aistudio.google.com/u/2/apps/54422994-b7f5-48ea-a87d-2c528435cf90?showPreview=true&showAssistant=true"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#f0f6fc] bg-[#21262d] border border-[#30363d] rounded-lg hover:border-[#58a6ff] hover:bg-[#30363d] transition-colors"
+                  >
+                    <span>Abrir SCL en el editor</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </article>
+
+              {/* Puerta 2: Sxcaner.company — seguimiento en la nube */}
+              <article className="bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/70 rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#58a6ff] px-2.5 py-1 rounded bg-[#1f6feb]/15 border border-[#58a6ff]/40">
+                      <Cloud className="w-3.5 h-3.5" />
+                      <span>Ecosistema SXcaner</span>
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[11px] font-semibold text-[#3fb950] px-2.5 py-0.5 rounded bg-[#238636]/20 border border-[#2ea043]/40">
+                        Publicado
+                      </span>
+                      <span className="text-[10px] font-semibold text-[#d29922] px-2 py-0.5 rounded bg-[#d29922]/15 border border-[#d29922]/40">
+                        Seguimiento · DEMO
+                      </span>
+                    </div>
+                  </div>
+
+                  <h3 className="font-display text-xl font-bold text-white">
+                    Sxcaner.company — seguimiento en la nube
+                  </h3>
+
+                  <p className="text-sm text-[#8b949e] leading-relaxed">
+                    Puerta consolidada en la nube con acceso directo a Sxcaner.company y listado de componentes contenidos:
+                  </p>
+
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    {SXCANER_COMPANY_MODULES.map((mod) => (
+                      <li
+                        key={mod.name}
+                        className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-[#0d1117] border border-[#30363d] text-xs text-[#f0f6fc]"
+                      >
+                        <span className="inline-flex items-center gap-1.5 min-w-0">
+                          <CheckCircle2
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              mod.isDemo ? 'text-[#d29922]' : 'text-[#3fb950]'
+                            }`}
+                          />
+                          <span className="truncate">{mod.name}</span>
+                        </span>
+                        {mod.isDemo && (
+                          <span className="text-[10px] font-mono font-semibold text-[#d29922] px-1.5 py-0.5 rounded bg-[#d29922]/15 border border-[#d29922]/40 shrink-0">
+                            DEMO
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href="https://sxcaner-company.ai.studio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#238636] border border-[#2ea043] rounded-lg hover:bg-[#2ea043] transition-colors"
+                  >
+                    <span>Abrir Sxcaner.company</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <span className="text-[11px] font-mono text-[#8b949e]">
+                    sxcaner-company.ai.studio
+                  </span>
+                </div>
+              </article>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {/* Puerta 3: GAMETA */}
+              <article className="bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/70 rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#58a6ff] px-2.5 py-1 rounded bg-[#1f6feb]/15 border border-[#58a6ff]/40">
+                      <Database className="w-3.5 h-3.5" />
+                      <span>Nube conectada</span>
+                    </span>
+                    <span className="text-[11px] font-semibold text-[#3fb950] px-2.5 py-0.5 rounded bg-[#238636]/20 border border-[#2ea043]/40">
+                      Publicado
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-xl font-bold text-white">
+                    GAMETA
+                  </h3>
+
+                  <p className="text-sm text-[#8b949e] leading-relaxed">
+                    Nube de datos conectada del ecosistema, con identidad, agentes, memoria y sincronización.
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href="https://gameta.ai.studio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#238636] border border-[#2ea043] rounded-lg hover:bg-[#2ea043] transition-colors"
+                  >
+                    <span>Abrir GAMETA</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <span className="text-[11px] font-mono text-[#8b949e]">
+                    gameta.ai.studio
+                  </span>
+                </div>
+              </article>
+
+              {/* Puerta 4: GitHublack-sx */}
+              <article className="bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/70 rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#58a6ff] px-2.5 py-1 rounded bg-[#1f6feb]/15 border border-[#58a6ff]/40">
+                      <FolderGit2 className="w-3.5 h-3.5" />
+                      <span>Bóveda GitHub</span>
+                    </span>
+                    <span className="text-[11px] font-semibold text-[#3fb950] px-2.5 py-0.5 rounded bg-[#238636]/20 border border-[#2ea043]/40">
+                      Publicado
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-xl font-bold text-white">
+                    GitHublack-sx
+                  </h3>
+
+                  <p className="text-sm text-[#8b949e] leading-relaxed">
+                    Bóveda visual de GitHub para conectar repositorios, explorar archivos y operar el ecosistema.
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href="https://githublack-sx-269350978225.us-east1.run.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#238636] border border-[#2ea043] rounded-lg hover:bg-[#2ea043] transition-colors"
+                  >
+                    <span>Abrir GitHublack-sx</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <span className="text-[11px] font-mono text-[#8b949e] truncate max-w-[180px]">
+                    githublack-sx · run.app
+                  </span>
+                </div>
+              </article>
+
+              {/* Puerta 6: GAMETA Browser */} <article className="bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/70 rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors"><div className="space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#58a6ff] px-2.5 py-1 rounded bg-[#1f6feb]/15 border border-[#58a6ff]/30"><Sparkles className="w-3.5 h-3.5" /><span>Navegador GAMETA</span></span><span className="text-[11px] font-semibold text-[#3fb950] px-2.5 py-0.5 rounded bg-[#238636]/20 border border-[#2ea043]/40">Publicado</span></div><h3 className="font-display text-xl font-bold text-white">GAMETA Browser</h3><p className="text-sm text-[#8b949e] leading-relaxed">GAMETA Browser del ecosistema.</p></div><div className="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3"><a href="https://gameta-browser.ai.studio" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#238636] hover:bg-[#2ea043] border border-[#2ea043]/60 rounded-lg transition-colors"><span>Abrir GAMETA Browser</span><ExternalLink className="w-3.5 h-3.5" /></a><span className="text-[11px] font-mono text-[#8b949e] truncate max-w-[180px]">gameta-browser.ai.studio</span></div></article> {/* Puerta 5: Studio Minomus */}
+              <article className="bg-[#161b22] border border-[#30363d] hover:border-[#58a6ff]/70 rounded-xl p-6 flex flex-col justify-between gap-5 transition-colors">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#58a6ff] px-2.5 py-1 rounded bg-[#1f6feb]/15 border border-[#58a6ff]/40">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Estudio creativo</span>
+                    </span>
+                    <span className="text-[11px] font-semibold text-[#3fb950] px-2.5 py-0.5 rounded bg-[#238636]/20 border border-[#2ea043]/40">
+                      Publicado
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-xl font-bold text-white">
+                    Studio Minomus
+                  </h3>
+
+                  <p className="text-sm text-[#8b949e] leading-relaxed">
+                    Estudio creativo GAMETA Minomus para crear, explorar y publicar con agentes.
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href="https://studio-minomus.ai.studio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#238636] border border-[#2ea043] rounded-lg hover:bg-[#2ea043] transition-colors"
+                  >
+                    <span>Abrir Studio Minomus</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <span className="text-[11px] font-mono text-[#8b949e]">
+                    studio-minomus.ai.studio
+                  </span>
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -243,7 +523,7 @@ export function LandingView({
           <span className="font-semibold text-white">
             sistemobile DC 🔥 · Nube de datos en PostgreSQL
           </span>
-          <span>Autenticación con Google · Datos persistentes por usuario</span>
+          <span>Autenticación SXcaner · cuenta registrada · Datos persistentes por usuario</span>
         </div>
       </footer>
     </div>

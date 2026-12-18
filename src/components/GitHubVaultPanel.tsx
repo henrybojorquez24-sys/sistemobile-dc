@@ -320,6 +320,7 @@ export function GitHubVaultPanel({
   };
 
   const referenceRepoProjects = ECOSYSTEM_PROJECTS.filter((p) => Boolean(p.repo));
+  const cloudGateProjects = ECOSYSTEM_PROJECTS.filter((p) => Boolean(p.isCloudGate));
 
   return (
     <div className="space-y-8">
@@ -375,7 +376,7 @@ export function GitHubVaultPanel({
             <span className="text-white font-semibold">
               enlaces externos de referencia en GitHub
             </span>
-            , no archivos subidos dentro de esta app. MSN Digital, Sistemobile y BIO-ADN (asset interno integrado) no muestran repositorio aquí porque no tienen uno externo asignado.
+            , no archivos subidos dentro de esta app. MSN Digital, Sistemobile, BIO-ADN (asset interno integrado), SCL Laboratorio AI, Sxcaner.company, GAMETA, GitHublack-sx y Studio Minomus no muestran repositorio aquí porque no tienen uno externo asignado.
           </p>
         </div>
 
@@ -433,6 +434,96 @@ export function GitHubVaultPanel({
               </div>
             );
           })}
+        </div>
+
+        {/* Cloud Gates in Catalog (SCL Laboratorio AI & Sxcaner.company) */}
+        <div className="pt-4 border-t border-[#30363d] space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-display text-sm font-bold text-white">
+              Puertas publicadas en la nube (Catálogo del ecosistema)
+            </h2>
+            <span className="text-[10px] font-semibold text-[#3fb950] px-2 py-0.5 rounded bg-[#238636]/20 border border-[#2ea043]/40">
+              Publicado
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+            {cloudGateProjects.map((gate) => {
+              const primaryHref = safeRemoteHref(gate.url);
+              const secondaryHref = gate.secondaryUrl
+                ? safeRemoteHref(gate.secondaryUrl)
+                : null;
+              return (
+                <div
+                  key={gate.id}
+                  className="p-4 rounded-xl bg-[#0d1117] border border-[#30363d] space-y-3 flex flex-col justify-between"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-white">
+                        {gate.emoji} {gate.name}
+                      </span>
+                      <span className="text-[10px] font-semibold text-[#3fb950] px-2 py-0.5 rounded bg-[#238636]/20 border border-[#2ea043]/40 shrink-0">
+                        {gate.statusLabel}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#8b949e] leading-relaxed">
+                      {gate.description}
+                    </p>
+                    {gate.containedModules && (
+                      <div className="flex flex-wrap gap-1 pt-1">
+                        {gate.containedModules.map((mod) => {
+                          const isDemoMod = mod
+                            .toLowerCase()
+                            .includes('pendiente');
+                          return (
+                            <span
+                              key={mod}
+                              className={`text-[10px] px-1.5 py-0.5 rounded border ${
+                                isDemoMod
+                                  ? 'text-[#d29922] bg-[#d29922]/15 border-[#d29922]/40 font-semibold'
+                                  : 'text-[#c9d1d9] bg-[#161b22] border-[#30363d]'
+                              }`}
+                            >
+                              {isDemoMod ? `${mod} · DEMO` : mod}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="pt-2 border-t border-[#30363d] flex flex-wrap items-center gap-3 text-[11px]">
+                    {primaryHref && (
+                      <a
+                        href={primaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[#58a6ff] hover:underline font-medium"
+                      >
+                        <span>
+                          {gate.primaryLabel || `Abrir ${gate.name}`}
+                        </span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                    {secondaryHref && (
+                      <a
+                        href={secondaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[#a5d6ff] hover:underline"
+                      >
+                        <span>
+                          {gate.secondaryLabel || 'Abrir SCL en el editor'}
+                        </span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
